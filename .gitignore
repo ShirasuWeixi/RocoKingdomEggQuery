@@ -47,3 +47,6 @@ PublishProfiles/*.pubxml.user
 
 # Data files
 Data/bayesian_model.json
+
+# TRAE files
+.trae/
