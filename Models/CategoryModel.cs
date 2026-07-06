@@ -1,37 +1,27 @@
-using System.Text.Json.Serialization;
-
 namespace RocoKingdomEggQuery.Models
 {
     public class CategoryModel
     {
-        [JsonPropertyName("ak")]
-        public double Ak { get; set; }
+        public int Id { get; set; }
 
-        [JsonPropertyName("bk")]
-        public double Bk { get; set; }
-
-        [JsonPropertyName("sigma_k")]
-        public double SigmaK { get; set; }
-
-        [JsonPropertyName("prior_probability")]
-        public double PriorProbability { get; set; }
-
-        [JsonPropertyName("min_size")]
-        public double MinSize { get; set; }
-
-        [JsonPropertyName("max_size")]
-        public double MaxSize { get; set; }
-
-        [JsonPropertyName("sample_count")]
-        public int SampleCount { get; set; }
-
-        [JsonIgnore]
         public string Name { get; set; } = string.Empty;
 
-        [JsonIgnore]
+        public double Ak { get; set; }
+
+        public double Bk { get; set; }
+
+        public double SigmaK { get; set; }
+
+        public double PriorProbability { get; set; }
+
+        public double MinSize { get; set; }
+
+        public double MaxSize { get; set; }
+
+        public int SampleCount { get; set; }
+
         public double PosteriorProbability { get; set; }
 
-        [JsonIgnore]
         public bool IsTopResult { get; set; }
     }
 }
