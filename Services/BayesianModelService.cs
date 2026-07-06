@@ -31,6 +31,14 @@ namespace RocoKingdomEggQuery.Services
                 PropertyNameCaseInsensitive = true
             });
 
+            if (_cachedModel != null)
+            {
+                foreach (var kvp in _cachedModel.CategoryModels)
+                {
+                    kvp.Value.Name = kvp.Key;
+                }
+            }
+
             return _cachedModel ?? new BayesianModel();
         }
 
@@ -39,7 +47,7 @@ namespace RocoKingdomEggQuery.Services
             var results = new List<CategoryModel>();
             double totalProbability = 0;
 
-            foreach (var category in model.CategoryModels)
+            foreach (var category in model.CategoryModels.Values)
             {
                 double pXGivenK = CalculatePXGivenK(category, size);
                 double normalPdf = CalculateNormalPdf(mass, category.Ak * size + category.Bk, category.SigmaK);
@@ -47,7 +55,6 @@ namespace RocoKingdomEggQuery.Services
 
                 var resultCategory = new CategoryModel
                 {
-                    Id = category.Id,
                     Name = category.Name,
                     Ak = category.Ak,
                     Bk = category.Bk,
